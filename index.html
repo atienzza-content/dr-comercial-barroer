@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dr. Comercial · BARROER</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#D8D9D5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Dr. Comercial">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="stylesheet" href="vendor/fonts/archivo.css">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+
+  <!-- Accés -->
+  <div id="auth" class="auth">
+    <form id="auth-form" class="auth-card" autocomplete="on">
+      <div class="auth-mark" aria-hidden="true"></div>
+      <h1 class="wordmark">Dr. Comercial</h1>
+      <p class="auth-sub">Distribuïdors gourmet per a BARROER.</p>
+      <label class="field">
+        <span>Usuari</span>
+        <input id="auth-user" name="username" autocomplete="username" required autocapitalize="none" spellcheck="false">
+      </label>
+      <label class="field">
+        <span>Contrasenya</span>
+        <input id="auth-pass" name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="auth-remember" checked>
+        <span>Recorda'm en aquest dispositiu</span>
+      </label>
+      <p id="auth-error" class="auth-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+    </form>
+  </div>
+
+  <!-- App -->
+  <div id="app" class="app" hidden>
+    <header class="top">
+      <div class="brand">
+        <h1 class="wordmark">Dr. Comercial</h1>
+        <p class="sub">Distribuïdors gourmet de Catalunya per a BARROER</p>
+      </div>
+      <nav class="top-actions" aria-label="Accions principals">
+        <button class="btn btn-primary" id="btn-ia" type="button">Afegir amb IA</button>
+        <button class="btn" id="btn-add" type="button">Afegir a mà</button>
+        <button class="btn btn-quiet" id="btn-settings" type="button">Configuració</button>
+        <button class="btn btn-quiet" id="btn-logout" type="button">Sortir</button>
+      </nav>
+    </header>
+
+    <section class="pipeline" id="pipeline" aria-label="Estat de la cartera"></section>
+
+    <section class="controls">
+      <div class="search-row">
+        <input id="q" type="search" class="search" placeholder="Cerca per nom, ciutat o producte" aria-label="Cerca">
+        <button class="btn btn-quiet only-mobile" id="btn-filters" type="button" aria-expanded="false" aria-controls="filters">Filtres</button>
+      </div>
+      <div class="filters" id="filters">
+        <div class="seg" id="f-prov" role="group" aria-label="Província"></div>
+        <label class="sel"><span class="sr">Tipus</span><select id="f-tipus"></select></label>
+        <label class="sel"><span class="sr">Comarca</span><select id="f-comarca"></select></label>
+        <label class="sel"><span class="sr">Encaix mínim</span><select id="f-encaix"></select></label>
+        <label class="sel"><span class="sr">Ordenar</span><select id="f-sort"></select></label>
+      </div>
+      <div class="viewbar">
+        <div class="seg" id="views" role="tablist" aria-label="Vista"></div>
+        <p class="count" id="count" aria-live="polite"></p>
+        <div class="viewbar-actions">
+          <button class="btn btn-quiet" id="btn-export" type="button">Exportar Excel</button>
+          <button class="btn btn-quiet" id="btn-import" type="button">Importar Excel</button>
+        </div>
+      </div>
+    </section>
+
+    <main id="main" class="main"></main>
+  </div>
+
+  <div id="scrim" class="scrim" hidden></div>
+  <aside id="drawer" class="drawer" hidden aria-label="Fitxa del distribuïdor"></aside>
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <input type="file" id="file-excel" accept=".xlsx,.xls,.csv" hidden>
+  <input type="file" id="file-json" accept=".json,application/json" hidden>
+  <input type="file" id="file-image" accept="image/*" hidden>
+
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="vendor/leaflet.js"></script>
+  <script src="config.js?v=1"></script>
+  <script src="data.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
